@@ -2780,6 +2780,12 @@ export interface AssignBackendOptions {
    */
   headers?: Record<string, string>;
   /**
+   * The sleap-io.js backend to open a URL with, when the URL says nothing about
+   * its format (an extensionless presigned or blob link whose type an embedding
+   * host declared). Unset: chosen from the URL's extension, as before.
+   */
+  backend?: "mp4box" | "mediabunny" | "media" | "avi";
+  /**
    * Force (`true`/`false`) grayscale on the newly-built backend, or leave it
    * unset (`undefined`) to inherit whatever `video.backendMetadata.grayscale`
    * already records (the round-trip case: reopening/relinking a video that
@@ -3131,6 +3137,8 @@ export async function assignVideoBackendFromUrl(
         ...(headers ? { headers } : {}),
         ...(tiff.format ? { tiffFormat: tiff.format } : {}),
         ...(tiff.shape ? { shape: tiff.shape } : {}),
+        // An embedding host's declared format, for a link with no extension.
+        ...(opts?.backend ? { backend: opts.backend } : {}),
       }),
     getBasename(url),
     {

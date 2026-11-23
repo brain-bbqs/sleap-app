@@ -296,6 +296,12 @@ export interface LoadProjectFromUrlOptions {
   confirmExternalOrigin?: boolean;
   /** Override dev-mode loopback allowance (primarily for unit tests). */
   allowLocalhost?: boolean;
+  /**
+   * The file's name, for a URL whose path says nothing about it (an extensionless
+   * presigned link an embedding host hands over). It stands in for the URL's
+   * basename as the reader's filename hint and the default display name.
+   */
+  name?: string;
 }
 
 /**
@@ -334,7 +340,7 @@ export async function loadProjectFromUrl(
 
   if (!(await confirmDiscardUnsavedWork("Opening a new project"))) return false;
 
-  const urlBasename = basenameFromUrl(url);
+  const urlBasename = opts?.name ?? basenameFromUrl(url);
   let displayName = opts?.displayName?.trim() || urlBasename;
   const shareInfo = detectSleapShareUrl(url);
 
