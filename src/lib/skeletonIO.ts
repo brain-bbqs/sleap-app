@@ -22,6 +22,7 @@ import { loadSlp } from "@/lib/slpRead";
 import { copyPoint, remapPointMetadataOf } from "@/lib/slpFormat";
 import type { Skeleton, Instance, Node } from "@talmolab/sleap-io.js";
 import { distinctSkeletonCount } from "./skeletonStructure";
+import { h5wasmUrl } from "@/lib/assetBase";
 
 /**
  * How unmapped / newly-added nodes are populated on existing instances:
@@ -133,10 +134,6 @@ export function skeletonFromHdf5Attrs(
 }
 
 /** Same-origin h5wasm (see hdf5VideoSource.ts for why). */
-const H5WASM_URL =
-  typeof location !== "undefined"
-    ? `${location.origin}/h5wasm/h5wasm.js`
-    : undefined;
 
 /** Read the `/skeleton` group's attributes from HDF5 bytes (null if absent). */
 async function readHdf5SkeletonAttrs(
@@ -144,7 +141,7 @@ async function readHdf5SkeletonAttrs(
   filename: string,
 ): Promise<Record<string, unknown> | null> {
   const h5 = new StreamingH5File();
-  await h5.openBuffer(bytes, { h5wasmUrl: H5WASM_URL, filenameHint: filename });
+  await h5.openBuffer(bytes, { h5wasmUrl: h5wasmUrl(), filenameHint: filename });
   try {
     if (!h5.keys().includes("skeleton")) return null;
     return await h5.getAttrs("skeleton");

@@ -23,11 +23,8 @@ import { isDraftStaleVsDisk, isSourceChanged } from "@/lib/draftStaleness";
 import { toast } from "@/lib/notify";
 import { toastLoadError } from "@/lib/slpAccess";
 import { restoreSourceFormat } from "@/lib/slpFormat";
+import { h5wasmUrl } from "@/lib/assetBase";
 
-const H5WASM_URL =
-  typeof location !== "undefined"
-    ? `${location.origin}/h5wasm/h5wasm.js`
-    : undefined;
 
 /** File System Access permission API (not in the standard DOM lib types). */
 interface PermissionedHandle {
@@ -212,7 +209,7 @@ export async function restoreDraft(entry: DraftManifestEntry): Promise<boolean> 
       if (!sourceHandle) return false; // cancelled the re-picker
       const draftLabels = await loadDraftBase({
         openVideos: false,
-        h5: { h5wasmUrl: H5WASM_URL },
+        h5: { h5wasmUrl: h5wasmUrl() },
       });
       // Replay any incremental delta journal appended after this base (imageless
       // frame deltas). No-op if none exists / the write path was off.
@@ -221,7 +218,7 @@ export async function restoreDraft(entry: DraftManifestEntry): Promise<boolean> 
       const originalFile = await sourceHandle.getFile();
       const originalLabels = await loadSlp(originalFile, {
         openVideos: true,
-        h5: { h5wasmUrl: H5WASM_URL },
+        h5: { h5wasmUrl: h5wasmUrl() },
         onProgress: reportParseProgress,
         // Read only to lend its video backends to the draft; never edited or
         // written back, so an SLP format 3.0 original opens View only.
@@ -274,7 +271,7 @@ export async function restoreDraft(entry: DraftManifestEntry): Promise<boolean> 
       // place — permission is (re-)requested on that first write, not here.
       const draftLabels = await loadDraftBase({
         openVideos: true,
-        h5: { h5wasmUrl: H5WASM_URL },
+        h5: { h5wasmUrl: h5wasmUrl() },
         onProgress: reportParseProgress,
       });
       // Replay any incremental delta journal appended after this base (imageless
