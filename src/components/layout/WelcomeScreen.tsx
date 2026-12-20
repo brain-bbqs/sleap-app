@@ -56,6 +56,7 @@ import {
 import { cn } from "@/lib/utils";
 import { CHECK_ENVIRONMENT_STEP } from "@/lib/tutorial/steps";
 import { requestStartTutorial } from "@/lib/tutorial/startTutorial";
+import { publicAssetUrl } from "@/lib/assetBase";
 
 /**
  * Pure-CSS dark radial aurora backdrop echoing the obsidian + multi-hue
@@ -336,7 +337,7 @@ export function WelcomeScreen() {
           style={LOGO_AURA_STYLE}
         />
         <img
-          src={`${import.meta.env.BASE_URL}icon.png`}
+          src={publicAssetUrl("icon.png")}
           alt="SLEAP"
           data-testid="welcome-logo"
           draggable={false}

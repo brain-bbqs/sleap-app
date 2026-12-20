@@ -62,6 +62,7 @@ import { useAppStore } from "@/stores/appStore";
 import { useSleapShareStore } from "@/stores/sleapShareStore";
 import { createAuthenticatedHttpRangeSource } from "./httpRangeSource";
 import { UploadCancelledError, type UploadSourcePayload } from "./uploadClient";
+import { h5wasmUrl } from "@/lib/assetBase";
 
 export type UploadMode = "embedded_existing" | "package" | "multifile" | "labels_only";
 
@@ -75,10 +76,6 @@ const COMPANION_VIDEO_EXTS = new Set([
   "hdf5",
 ]);
 
-const H5WASM_URL =
-  typeof location !== "undefined"
-    ? `${location.origin}/h5wasm/h5wasm.js`
-    : undefined;
 
 export interface CompanionVideoCandidate {
   videoIndex: number;
@@ -638,7 +635,7 @@ export async function prepareUploadPayloads(
             sourceFile,
             structureBytes,
             sourceFile.name,
-            H5WASM_URL
+            h5wasmUrl()
           );
           if (plan.entries.length > 0) {
             const res = await writer.appendEmbeddedVideos(plan.entries, (done, total) => {
@@ -757,7 +754,7 @@ export async function prepareUploadPayloads(
                 browserSourceFile,
                 structureBytes,
                 browserSourceFile.name,
-                H5WASM_URL
+                h5wasmUrl()
               );
               const res = await writer.appendEmbeddedVideos(plan.entries, (done, total) => {
                 opts.onProgress?.(
@@ -786,7 +783,7 @@ export async function prepareUploadPayloads(
             if (plan.encodeEntries.length > 0) {
               const writer = new StreamingH5Writer();
               try {
-                await writer.openWriteOpfs(opfsName, structureBytes.byteLength, H5WASM_URL);
+                await writer.openWriteOpfs(opfsName, structureBytes.byteLength, h5wasmUrl());
                 await appendEncodedVideos(writer, exportLabels, plan.encodeEntries, {
                   onProgress: makeCancelAwareProgress(opts.signal, opts.onProgress, false),
                 });
