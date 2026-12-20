@@ -1,0 +1,3212 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for the SLEAP app -- a browser and desktop interface for labeling, training, and tracking animal pose.">
+      
+      
+      
+        <link rel="canonical" href="https://app.sleap.ai/docs/stable/guides/videos/">
+      
+      
+        <link rel="prev" href="../tracks/">
+      
+      
+        <link rel="next" href="../view/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.ico">
+      <meta name="generator" content="zensical-0.0.62">
+    
+    
+      
+        <title>Videos - SLEAP App documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.ce62732f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.812a03bb.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#videos" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="SLEAP App documentation" class="md-header__button md-logo" aria-label="SLEAP App documentation" data-md-component="logo">
+      
+  <img src="../../assets/sleap-logo.png" alt="SLEAP App documentation">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SLEAP App documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Videos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/talmolab/sleap-app" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Overview
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../whats-new/" class="md-tabs__link">
+        
+  
+  New in SLEAP App
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../installation/" class="md-tabs__link">
+        
+  
+  Installation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tutorial/" class="md-tabs__link">
+          
+  
+  Tutorial
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../overview/" class="md-tabs__link">
+          
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/shortcuts/" class="md-tabs__link">
+          
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../help/faq/" class="md-tabs__link">
+          
+  
+  Help
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://github.com/talmolab/sleap-app/releases" class="md-tabs__link">
+        
+  
+  Releases
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SLEAP App documentation" class="md-nav__button md-logo" aria-label="SLEAP App documentation" data-md-component="logo">
+      
+  <img src="../../assets/sleap-logo.png" alt="SLEAP App documentation">
+
+    </a>
+    SLEAP App documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/talmolab/sleap-app" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../whats-new/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  New in SLEAP App
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tutorial
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Tutorial
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/new-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Create a project
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/initial-labeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Initial labeling
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Training a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/correcting-predictions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. Correcting predictions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  6. Tracking a new video
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/proofreading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  7. Proofreading
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/exporting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  8. Exporting the results
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/next-steps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  9. What's next
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Guides
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-sleap-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How SLEAP Works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Labeling
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Labeling
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../labeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Labeling Instances
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skeletons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Skeletons
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Navigation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../suggestions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Suggestions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tracks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tracks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Videos & Display
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Videos & Display
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Videos
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Videos
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#opening-a-video-on-its-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Opening a video on its own
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Opening a video on its own">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tiff-stacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TIFF stacks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#image-sequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Image sequences
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-videos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adding videos
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adding videos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#supported-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Supported formats
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#playback" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Playback
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Playback">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#memory-and-read-ahead" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Memory and read-ahead
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codecs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Codecs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Codecs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#transcoding-desktop-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Transcoding (desktop only)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-a-videos-frames" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Checking a video's frames
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checking a video&#x27;s frames">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trimmed-mp4-and-mov-videos-edit-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Trimmed MP4 and MOV videos (edit lists)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-videos-move" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When videos move
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When videos move">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-locate-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Locate window
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#removing-videos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Removing videos
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exporting-a-labeled-clip" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exporting a labeled clip
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../view/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  View & Display
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Models
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Models
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Training
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Inference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../remote-compute/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Remote Compute
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Data
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../import-export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Import & Export
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../merging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Merging Projects
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../saving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Saving & Recovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Preferences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_7" id="__nav_5_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Analyze
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Analyze
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../instance-size/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Instance Size Distribution
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../label-qc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Label Quality Check
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Reference
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/shortcuts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keyboard Shortcuts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/menus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Menus
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/panels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Panels
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/preferences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Preferences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  File Formats
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sample Datasets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/browser-vs-desktop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Browser vs Desktop
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Usage Data
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Help
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Help
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FAQ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../help/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://github.com/talmolab/sleap-app/releases" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Releases
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#opening-a-video-on-its-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Opening a video on its own
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Opening a video on its own">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tiff-stacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TIFF stacks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#image-sequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Image sequences
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-videos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Adding videos
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Adding videos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#supported-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Supported formats
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#playback" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Playback
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Playback">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#memory-and-read-ahead" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Memory and read-ahead
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#codecs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Codecs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Codecs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#transcoding-desktop-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Transcoding (desktop only)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-a-videos-frames" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Checking a video's frames
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Checking a video&#x27;s frames">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#trimmed-mp4-and-mov-videos-edit-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Trimmed MP4 and MOV videos (edit lists)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-videos-move" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        When videos move
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When videos move">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-locate-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Locate window
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#removing-videos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Removing videos
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exporting-a-labeled-clip" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exporting a labeled clip
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+  
+
+
+<h1 id="videos">Videos<a class="headerlink" href="#videos" title="Permanent link">&para;</a></h1>
+<h2 id="opening-a-video-on-its-own">Opening a video on its own<a class="headerlink" href="#opening-a-video-on-its-own" title="Permanent link">&para;</a></h2>
+<p>You don't need a project to look at a video. Any of these opens it straight
+into the viewer — frame stepping, zoom and pan, the seekbar and the <strong>View</strong>
+panel all work — inside a new, untitled project:</p>
+<ul>
+<li><strong>File ▸ Open Video…</strong> (<span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-o">O</kbd></span>), or <strong>Open Video…</strong> on the Welcome
+  screen. Pick several files to open them together as one project. The picker
+  also takes TIFF stacks and still images (see below).</li>
+<li><strong>File ▸ Open Image Folder…</strong> — every image directly inside a folder, as one
+  video.</li>
+<li>Drag a video, a TIFF stack, images, or a folder of images onto the Welcome
+  screen.</li>
+<li>Desktop: <strong>Open With ▸ SLEAP</strong> on a video in your file manager, or pass the
+  video's path when launching the app — the same ways a <code>.slp</code> opens.</li>
+</ul>
+<p>The window title shows the video's name, as <strong>Untitled (clip.mp4)</strong>. Nothing is
+written anywhere while you only look: closing or opening something else
+doesn't ask to save, and no draft is kept for recovery. Once you start
+labeling — add a node or an instance — it becomes unsaved work like any other
+project, and <strong>File ▸ Save As…</strong> writes a <code>.slp</code> that includes the video.</p>
+<p>To give a new project a skeleton template first, use <strong>New Project</strong> instead.</p>
+<p>Dropping a video onto a window that already has a project asks whether to add
+it to that project or, on desktop, open it on its own in a new window.</p>
+<p>A raw HDF5 movie (<code>.h5</code>/<code>.hdf5</code>) opens directly when it holds one movie whose
+channel order is clear from its shape. If it holds several, or the order can't
+be told, the <strong>New Project</strong> dialog opens with it listed so you can pick the
+dataset and <strong>channels first</strong> / <strong>channels last</strong>.</p>
+<h3 id="tiff-stacks">TIFF stacks<a class="headerlink" href="#tiff-stacks" title="Permanent link">&para;</a></h3>
+<p>A <code>.tif</code>/<code>.tiff</code> file opens as a video with one frame per page — a multi-page
+stack from a microscope or camera, or a single image as a 1-frame video. Stacks
+are read lazily, a page at a time, so a multi-gigabyte file opens without being
+loaded into memory. Uncompressed, LZW, Deflate/zlib and PackBits TIFFs with
+8/16/32-bit integer or 32/64-bit float samples (grayscale, RGB or palette)
+open; anything else (for example JPEG-compressed TIFF) shows a message that
+names the problem and how to re-save the file (e.g. in Fiji, <strong>File ▸ Save As ▸
+Tiff…</strong>).</p>
+<p>16-bit and float stacks keep their real values: the <strong>Intensity</strong> section of
+the <strong>View</strong> panel shows the histogram and the min/max window in those units
+(see <a href="../view/#intensity">View &amp; Display</a>). Exported clips and embedded frames
+use the stack's automatic display range, not the window you set.</p>
+<p>ImageJ and OME-TIFF hyperstacks with several Z slices or channels open
+flattened: every plane is one frame (for ImageJ, channel varies fastest, then
+slice, then time). The <strong>Videos</strong> panel's details show the pixel type and a
+note with the T × Z × C layout. There are no separate Z or channel sliders.</p>
+<p>If a stack saved from Python opens with the wrong frames, the file doesn't say
+which axis is time. Save it again with time first and its axes named, for example
+<code>tifffile.imwrite("stack.tif", stack, metadata={"axes": "TYX"})</code>.</p>
+<p>A <code>.slp</code> saved with a TIFF stack records it the way Python sleap-io does
+(<code>TiffVideo</code>), so it reopens in either. It also records how the file is split
+into frames, so your labels stay on the frames you made them on. On desktop the stack is found again by
+path; in the browser, locate it from the <strong>Videos</strong> panel like any other video.</p>
+<h3 id="image-sequences">Image sequences<a class="headerlink" href="#image-sequences" title="Permanent link">&para;</a></h3>
+<p>Several still images opened together — PNG, JPEG, BMP, or single-page TIFFs —
+become <strong>one</strong> video, one image per frame, in natural order (<code>frame_2</code> comes
+before <code>frame_10</code>). This works with <strong>Open Video…</strong>, a drop on the Welcome
+screen or the window, <strong>Add Videos</strong>, and the <strong>New Project</strong> dialog:</p>
+<table>
+<thead>
+<tr>
+<th>You open</th>
+<th>You get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One <code>.tif</code>/<code>.tiff</code></td>
+<td>A TIFF stack (every page a frame)</td>
+</tr>
+<tr>
+<td>One PNG/JPEG/BMP</td>
+<td>A 1-frame video</td>
+</tr>
+<tr>
+<td>Several still images (single-page TIFFs of one size)</td>
+<td>One image-sequence video</td>
+</tr>
+<tr>
+<td>Several multi-page TIFFs</td>
+<td>One video per file</td>
+</tr>
+<tr>
+<td>Videos and images together</td>
+<td>Each video on its own, plus one sequence of the images</td>
+</tr>
+</tbody>
+</table>
+<p>A folder works too: <strong>File ▸ Open Image Folder…</strong>, or drop the folder (the
+browser needs a Chromium-based browser to read a dropped or picked folder).
+Only the images directly inside it are used, not subfolders.</p>
+<p>On desktop a saved project points at each frame's file, so it reopens with the
+frames where they are. In the browser the project records the file names only.</p>
+<h2 id="adding-videos">Adding videos<a class="headerlink" href="#adding-videos" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>How</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drag and drop onto the window</td>
+<td>Open projects (on the Welcome screen this opens the video on its own — see above)</td>
+</tr>
+<tr>
+<td>The video dropzone in <strong>New Project</strong></td>
+<td>New projects</td>
+</tr>
+<tr>
+<td>The dropzone in the <strong>Videos</strong> panel — drag files onto it, or click it to browse</td>
+<td>Open projects</td>
+</tr>
+<tr>
+<td><strong>File ▸ Add Video from URL…</strong></td>
+<td>Videos served over <code>https://</code></td>
+</tr>
+</tbody>
+</table>
+<p>Both dropzones list the picked files with a <strong>Grayscale</strong> checkbox per file
+(and <strong>All grayscale</strong> / <strong>All RGB</strong> for several at once). From the <strong>Videos</strong>
+panel this list appears in an <strong>Import Videos</strong> dialog. Choose before you click
+<strong>Import</strong> or <strong>Create Project</strong> — it can't be changed afterwards.</p>
+<h3 id="supported-formats">Supported formats<a class="headerlink" href="#supported-formats" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Opened with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.mp4</code>, <code>.m4v</code></td>
+<td><code>mp4box.js</code></td>
+</tr>
+<tr>
+<td><code>.webm</code>, <code>.mkv</code>, <code>.mov</code>, <code>.ogg</code>, <code>.ogv</code>, <code>.ts</code></td>
+<td>MediaBunny</td>
+</tr>
+<tr>
+<td><code>.avi</code>, <code>.wmv</code>, <code>.mpeg</code>, <code>.mpg</code></td>
+<td>web-demuxer</td>
+</tr>
+<tr>
+<td><code>.seq</code></td>
+<td>the app's SEQ reader</td>
+</tr>
+<tr>
+<td><code>.h5</code>, <code>.hdf5</code> (raw movie: one rank-4 pixel array)</td>
+<td>the app's HDF5 reader</td>
+</tr>
+<tr>
+<td><code>.tif</code>, <code>.tiff</code></td>
+<td>sleap-io.js's TIFF reader (stacks; see <a href="#tiff-stacks">TIFF stacks</a>)</td>
+</tr>
+<tr>
+<td><code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.bmp</code></td>
+<td>the browser's image decoder (see <a href="#image-sequences">Image sequences</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>A raw HDF5 movie with 16-bit or float pixels keeps its values, like a TIFF
+stack, and is shown with one automatic display range for the whole movie.</p>
+<p>The container only gets the file open; the codec inside it still has to be one
+the app can decode — see <a href="#codecs">Codecs</a>.</p>
+<p><code>.pkg.slp</code> projects carry their frames inside the file, so they open with no
+video files needed at all.</p>
+<h2 id="playback">Playback<a class="headerlink" href="#playback" title="Permanent link">&para;</a></h2>
+<p>Video decoding uses <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API">WebCodecs</a>.
+The file is demuxed by <code>mp4box.js</code> (MP4), MediaBunny (WebM, MKV, MOV, Ogg,
+MPEG-TS), or web-demuxer (AVI, WMV, MPEG), which gives frame-accurate seeking
+rather than the approximate seeking you get from an HTML <code>&lt;video&gt;</code> element.
+Playback runs at the video's own frame rate, up to 60 fps (30 fps when the
+file doesn't say, or when <strong>Preferences ▸ Navigation &amp; playback ▸ Frame rate</strong>
+is set to 30 fps), times a playback speed from 0.25× to 8×. A high-speed video
+(say 200 fps) therefore plays at 60 fps at 1×.</p>
+<h3 id="memory-and-read-ahead">Memory and read-ahead<a class="headerlink" href="#memory-and-read-ahead" title="Permanent link">&para;</a></h3>
+<p>To make stepping and playback instant, each open video keeps recently decoded
+frames in memory and decodes a little ahead of where you are. A decoded frame
+is uncompressed (4 bytes per pixel), so this is where most of the viewer's
+memory goes: 120 frames of a 1600×960 video is about 700 MB, and every open video
+keeps its own. SLEAP keeps the video you are viewing and the two you viewed
+before it open, and closes the others; a closed one opens again when you go back
+to it. (Image sequences, TIFF stacks and embedded frames stay open.) One total
+bounds the frames of all open videos: past it, the video you viewed longest ago
+gives up its frames first, and decodes them again when you come back to it. The
+video you are viewing is never trimmed by the total. On a computer that runs
+short of memory, lower these under
+<strong>Preferences ▸ Navigation &amp; playback ▸ Memory &amp; read-ahead</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frames kept in memory</strong></td>
+<td>120</td>
+<td>Decoded frames each open MP4, MOV, MKV, WebM or AVI video keeps. The row shows what that costs for the open video.</td>
+</tr>
+<tr>
+<td><strong>Memory for all videos</strong></td>
+<td>2048 MB</td>
+<td>Decoded frames all open videos keep together, image sequences and TIFF stacks included. The row shows how many videos like the open one that holds.</td>
+</tr>
+<tr>
+<td><strong>Frames decoded ahead</strong></td>
+<td>60</td>
+<td>Frames an MP4 decodes past the frame you jump to, so stepping forward from there doesn't wait. Never more than the frames kept in memory allow.</td>
+</tr>
+<tr>
+<td><strong>Decode ahead while playing</strong></td>
+<td>On</td>
+<td>Keeps an MP4 decoding ahead of the playhead during playback. Off, playback decodes only when it runs out of frames, which can pause it briefly.</td>
+</tr>
+<tr>
+<td><strong>Read ahead in image sequences</strong></td>
+<td>On</td>
+<td>Reads the next few images before you reach them while stepping or playing.</td>
+</tr>
+<tr>
+<td><strong>TIFF stack memory</strong></td>
+<td>256 MB</td>
+<td>Memory each open TIFF stack may use for decoded pages.</td>
+</tr>
+</tbody>
+</table>
+<p>Every setting applies right away, to the videos already open too: a smaller
+size frees the frames over it at once. Image sequences keep built-in sizes of
+their own and count toward the total. Frames embedded in a project file are not
+cached, so none of this applies to them.</p>
+<h2 id="codecs">Codecs<a class="headerlink" href="#codecs" title="Permanent link">&para;</a></h2>
+<p>WebCodecs decodes, at 8-bit:</p>
+<ul>
+<li>H.264, HEVC/H.265</li>
+<li>VP8, VP9</li>
+<li>AV1</li>
+</ul>
+<p>MJPEG works too — the app decodes it as per-frame JPEGs.</p>
+<p>Everything else needs converting first: MPEG-&frac12;, MPEG-4 ASP (Xvid/DivX),
+MS-MPEG4, WMV 1–3, VC-1, and <strong>10-bit H.264/HEVC</strong>, which WebCodecs rejects even
+though it handles the 8-bit form.</p>
+<h3 id="transcoding-desktop-only">Transcoding (desktop only)<a class="headerlink" href="#transcoding-desktop-only" title="Permanent link">&para;</a></h3>
+<p>When the desktop app opens a video in a codec it cannot decode, it offers to
+transcode it to H.264 MP4 once and reuse the result thereafter.</p>
+<p>The conversion runs disk-to-disk in a native ffmpeg sidecar process — the source
+bytes never enter the app's memory — so a multi-gigabyte legacy file converts at
+a flat, small memory cost. The result is cached, keyed on the source file, and
+written atomically, so an interrupted transcode never leaves a half-file behind.</p>
+<p><strong>File ▸ Clear Video Transcode Cache…</strong> frees that space when you no longer need it.</p>
+<div class="admonition note">
+<p class="admonition-title">In the browser</p>
+<p>There is no transcoding in the browser build. Convert the file first:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ffmpeg<span class="w"> </span>-i<span class="w"> </span>input.avi<span class="w"> </span>-c:v<span class="w"> </span>libx264<span class="w"> </span>-pix_fmt<span class="w"> </span>yuv420p<span class="w"> </span>output.mp4
+</span></code></pre></div>
+<p><code>-pix_fmt yuv420p</code> matters — it is what forces 8-bit output.</p>
+</div>
+<h2 id="checking-a-videos-frames">Checking a video's frames<a class="headerlink" href="#checking-a-videos-frames" title="Permanent link">&para;</a></h2>
+<p>Some videos play fine but don't <strong>seek</strong> reliably: jumping straight to frame N
+shows a different image than playing up to it. Common causes are videos from
+acquisition software, files with B-frames (frames stored out of order), and
+variable frame rates. The result is labels that look shifted from the animal,
+or that end up on the wrong image.</p>
+<p>When a video opens, the app runs a quick check from what it already knows about
+the file. If something looks off, the video gets a ⚠ in the <strong>Videos</strong> panel
+("May not show every frame correctly").</p>
+<p>For a full check, select the video and click <strong>Check Frames…</strong> in the
+<strong>Videos</strong> panel. It reads every frame in order, then jumps straight to 20
+frames and checks each one shows the same image. Long videos can take a few
+minutes. The result says how many frames read, and lists any that couldn't be
+read or that showed a different image when jumped to.</p>
+<p>If the check finds problems, re-encode the video:</p>
+<ul>
+<li><strong>In the app</strong> (desktop, and browsers that can encode the video): pick a
+  quality (<strong>High</strong>, <strong>Medium</strong> or <strong>Low</strong>) and re-encode. The app writes a
+  clean copy next to the original (<code>&lt;name&gt;.reencoded.mp4</code>) and offers to
+  switch the project to it.</li>
+<li>
+<p><strong>Otherwise</strong> the dialog gives an ffmpeg command to run yourself, then use
+  <strong>Replace Video</strong>. It looks like this:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ffmpeg<span class="w"> </span>-i<span class="w"> </span><span class="s2">"input.avi"</span><span class="w"> </span>-c:v<span class="w"> </span>libx264<span class="w"> </span>-crf<span class="w"> </span><span class="m">25</span><span class="w"> </span>-preset<span class="w"> </span>superfast<span class="w"> </span>-g<span class="w"> </span><span class="m">30</span><span class="w"> </span>-bf<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>-pix_fmt<span class="w"> </span>yuv420p<span class="w"> </span>-fps_mode<span class="w"> </span>passthrough<span class="w"> </span><span class="s2">"input.reencoded.mp4"</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-c:v libx264</code></td>
+<td>H.264, which every reader decodes</td>
+</tr>
+<tr>
+<td><code>-crf 25</code></td>
+<td>Quality: 18 is high, 25 medium, 32 low. Lower is better and bigger</td>
+</tr>
+<tr>
+<td><code>-preset superfast</code></td>
+<td>Fast to encode</td>
+</tr>
+<tr>
+<td><code>-g 30</code></td>
+<td>A keyframe every second (30 at 30 fps), so jumping to a frame is quick</td>
+</tr>
+<tr>
+<td><code>-bf 0</code></td>
+<td>No B-frames, so frames are stored in order and seek exactly</td>
+</tr>
+<tr>
+<td><code>-pix_fmt yuv420p</code></td>
+<td>8-bit color, which <a href="#codecs">WebCodecs</a> needs</td>
+</tr>
+<tr>
+<td><code>-fps_mode passthrough</code></td>
+<td>Keeps every frame and its timing as-is</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<p>Check and re-encode before you label if you can. Labels are attached to frame
+numbers, so if the re-encoded copy has a different number of frames and the
+video already has labels, the app won't switch to it (the labels would land on
+the wrong images). The project keeps using the original.</p>
+<h3 id="trimmed-mp4-and-mov-videos-edit-lists">Trimmed MP4 and MOV videos (edit lists)<a class="headerlink" href="#trimmed-mp4-and-mov-videos-edit-lists" title="Permanent link">&para;</a></h3>
+<p>Clips cut with <code>ffmpeg -c copy</code> (stream copy) often carry an MP4/MOV edit list
+that hides a few leading reference frames before the cut point. Like <code>ffmpeg</code>
+and Python SLEAP, SLEAP App skips those hidden frames so frame 0 is the first
+frame actually shown.</p>
+<p>Earlier versions of SLEAP App counted those hidden frames, placing labels made
+in them <code>N</code> frames too late. When you open a <code>.slp</code> project (or locate a
+missing video) that already has user-made labels or suggestions on an MP4/MOV
+file with hidden leading frames, the app detects them and asks per video:</p>
+<ul>
+<li><strong>Keep as is</strong> <em>(default, and chosen if you close the prompt)</em> — keeps frame
+  numbers unchanged. Choose this for labels made in Python SLEAP or another
+  <code>ffmpeg</code>-based tool.</li>
+<li><strong>Shift N frames earlier</strong> — moves user-made labels (instances, boxes,
+  centroids, masks, label images, ROIs, negative-frame marks) and suggestions
+  <code>N</code> frames earlier in one undoable step (<strong>Edit ▸ Undo</strong>), drops any that
+  sat on hidden frames before frame 0, and leaves predictions (and user
+  instances linked to a prediction on the same frame) in place.</li>
+</ul>
+<p>Your answer is recorded per video in the project's provenance so you aren't
+asked about that video again. View-only SLP 3.0 projects are left untouched
+and are not prompted.</p>
+<h2 id="when-videos-move">When videos move<a class="headerlink" href="#when-videos-move" title="Permanent link">&para;</a></h2>
+<p>A <code>.slp</code> project stores paths to its videos. Move the videos, or open the project
+on another machine, and those paths stop resolving.</p>
+<ul>
+<li><strong>File ▸ Replace Videos… ▸ <em>(video name)</em></strong>, or <strong>Replace Video</strong> in the
+  <strong>Videos</strong> panel, re-points one video at a new file.</li>
+<li><strong>Locate All Missing</strong> in the <strong>Videos</strong> panel (shown only when videos are
+  missing) finds them all at once. You pick one folder (in the desktop app and
+  in Chrome / Edge) and the app matches each missing video by file name
+  anywhere inside it; in other browsers you pick the files.</li>
+<li>The app also looks for the file before asking you: at the old path, near the
+  project, and wherever the old path lands when re-rooted above the project. A
+  project written on a cluster as <code>/mnt/storage/lab/data/run1/a.mp4</code> and opened
+  from <code>V:\lab\results\run1\a.slp</code> finds its video at
+  <code>V:\lab\data\run1\a.mp4</code>, because both paths go through <code>lab</code>. How the path
+  changed is remembered (<a href="../preferences/">Preferences ▸ Files</a>), so the next
+  project from the same place finds its videos on the first try.</li>
+</ul>
+<h3 id="the-locate-window">The Locate window<a class="headerlink" href="#the-locate-window" title="Permanent link">&para;</a></h3>
+<p>When the app can't find a video itself, <strong>Locate</strong> (desktop) opens its own
+window in place of the system's file dialog. The top names the file and the
+path it was <strong>last seen at</strong>, which you can copy. The rest is a file browser
+with two additions.</p>
+<p><strong>Found nearby</strong>, at the top of the sidebar, lists files of that name found
+near the project, where you located the last video, and where a remembered
+path fix points. They are named by their folders, best first: one in folders
+named as in the project has a green icon. Click one to see it; the <strong>×</strong> on a
+row takes it off the list. A video with the same name in another format
+(<code>clip.avi</code> for <code>clip.mp4</code>) is listed too, with its extension; other files of
+that name, like <code>clip.slp</code> or <code>clip.png</code>, are not. When one file stands out it
+is shown as the window opens (shown, not chosen). <strong>Search</strong> under the list
+looks through the folder on screen and everything under it, for up to 15
+seconds.</p>
+<p><strong>The details pane</strong>, at the right, is about the file selected:</p>
+<ul>
+<li>A <strong>preview</strong>: a video's first frame, or for a <code>.slp</code> file a labeled frame
+  with its poses, a slider through its frames, and what the file holds. The
+  file is not opened in the project.</li>
+<li><strong>Whether it looks like the video</strong>, in a line: <em>looks like the same video</em>,
+  <em>probably the same</em>, <em>can't tell</em>, or <em>looks like a different video</em>. The
+  app compares the name, the video's own length and frame size with what the
+  project stores, and the folder names. What speaks against a file is spelled
+  out; <strong>What was checked</strong> lists everything.</li>
+<li><strong>The other missing videos.</strong> Locating one video shows how its path changed
+  (<code>/mnt/vast/lab</code> became <code>V:\lab</code>). The project's other missing videos are
+  looked for where the same change would put them, and listed as found or
+  not. <strong>Locate them too</strong> is ticked unless the file looks like a different
+  video.</li>
+<li><strong>Path fix</strong> unfolds the change itself: what was replaced by what, <strong>Edit</strong>,
+  and whether to <strong>remember it on this computer</strong> so other projects stored
+  under the same place open without asking. Remembered fixes are listed in
+  Preferences ▸ Files.</li>
+</ul>
+<p>The button says what it does: <strong>Locate Video</strong>, or <strong>Locate 3 Videos</strong> when
+the others found the same way are located with it, and the line beside it
+says so.</p>
+<p><strong>Why wasn't it found?</strong> unfolds the places the app already looked and what
+sent it there, each path shown as far as it exists with the missing part
+struck through. A remembered path fix that was tried is named there, with
+<strong>Forget</strong>. Under it you can try a path fix by hand: replace the start of the
+stored path with a folder here, and the app says whether the file is there.</p>
+<p>The browser's path bar takes a pasted folder written either way
+(<code>C:\data\videos</code>, <code>\\nas\share\videos</code>, with or without quotes). The
+window resizes from any edge or corner, the dividers between its panes drag,
+and the details pane hides from the toolbar; all of it is remembered.
+<strong>System Dialog…</strong> opens the system's file dialog instead. In a browser the
+app can't list your folders, so there the browser's own file picker is used.</p>
+<p><strong>Locate All Missing</strong> uses the same window to choose a folder. The details
+pane lists the missing videos, and <strong>See what this folder finds</strong> runs the
+search before you choose, marking each video found or not.</p>
+<p>When a project opens and videos are found through a remembered path fix, the
+"Auto-resolved" message says so and names the fix.</p>
+<p>For remote jobs there is a dedicated <strong>path resolution</strong> dialog that maps every
+file the job needs onto a path the worker can see — including auto-detecting the
+rest of a folder and cascade-filling once it works out the prefix difference. See
+<a href="../remote-compute/">Remote Compute</a>.</p>
+<h2 id="removing-videos">Removing videos<a class="headerlink" href="#removing-videos" title="Permanent link">&para;</a></h2>
+<p>The <strong>Videos</strong> panel lists the project's videos; <strong>Remove Video</strong> removes the
+selected one. Removing a video removes its labeled frames with it, so if it has
+any, the app confirms first.</p>
+<h2 id="exporting-a-labeled-clip">Exporting a labeled clip<a class="headerlink" href="#exporting-a-labeled-clip" title="Permanent link">&para;</a></h2>
+<p><strong>File ▸ Export ▸ Labeled Clip (Video)…</strong> (also <strong>View ▸ Render Labeled
+Clip…</strong>) renders a video with the pose overlay burned in — for talks, for
+figures, or for showing a collaborator what the data actually looks like. You
+choose the frame range, which videos to include, and the display settings, with
+a live preview before rendering.</p>
+<ul>
+<li><strong>Preview.</strong> Scroll to zoom, drag to pan, double-click to fit. The buttons
+  under it step one frame, jump to the previous/next labeled frame or to the
+  clip's start/end, and <strong>Set start</strong>/<strong>Set end</strong> trim the clip at the shown
+  frame (keyboard: ←/→, Shift for 10, Page Up/Down, Home/End). Drag the
+  dialog's corner to resize it, and the bar under the preview to give the
+  preview or the settings more room.</li>
+<li><strong>Show encoded</strong> runs each frame you stop on through the encoder with the
+  current settings and shows what the clip will look like, compression
+  artifacts included.</li>
+<li><strong>Every frame is written</strong> by default. Turn off <strong>Include unlabeled frames
+  in range</strong> to write only frames with instances, back to back, as older SLEAP
+  did.</li>
+<li><strong>Scale (%)</strong> sets the output size; the pixel size it gives is shown under
+  it. 100% (the source size) is the default.</li>
+<li>
+<p><strong>Encoding (H.264)</strong> applies to every clip. The defaults (constant QP 20,
+  High profile, a key frame every 2 s) give a clean clip without touching
+  anything. The options match ffmpeg's, and the dialog shows the ffmpeg
+  options that ask for the same thing:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>ffmpeg</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rate control: <strong>Constant quality</strong></td>
+<td><code>-qp</code></td>
+<td>Every frame gets the same quantizer (0–51). Lower is sharper and larger; 18–23 looks clean</td>
+</tr>
+<tr>
+<td>Rate control: <strong>Target bitrate</strong>, VBR or CBR</td>
+<td><code>-b:v</code> (CBR: also <code>-maxrate</code>, <code>-bufsize</code>)</td>
+<td>Aim for a bitrate, varying it with the content or holding it constant</td>
+</tr>
+<tr>
+<td><strong>Key frame every (s)</strong></td>
+<td><code>-g</code> (in frames)</td>
+<td>Seconds between key frames; 0 makes every frame one</td>
+</tr>
+<tr>
+<td><strong>Profile</strong></td>
+<td><code>-profile:v</code></td>
+<td>High, Main or Baseline. The level is picked from the size, frame rate and bitrate, as ffmpeg does without <code>-level</code></td>
+</tr>
+<tr>
+<td><strong>Encoder</strong></td>
+<td><code>h264_videotoolbox</code>, <code>libopenh264</code>, …</td>
+<td>Prefer the GPU or the software encoder</td>
+</tr>
+<tr>
+<td><strong>Frame rate</strong> (per clip)</td>
+<td><code>-r</code></td>
+<td>Playback rate of the clip</td>
+</tr>
+</tbody>
+</table>
+<p>Clips are encoded by the browser's or the system's H.264 encoder (the
+same one in the desktop app), not by ffmpeg. That is why there is no
+CRF, no speed presets (<code>-preset</code>, <code>-tune</code>) and no B-frames, and why the
+output is always 8-bit 4:2:0 (<code>-pix_fmt yuv420p</code>). Some encoders can't
+hold a constant QP (the software encoder in Chrome and Edge, for
+example). There <strong>Constant quality</strong> sets the bitrate that QP typically
+needs for the clip's size and frame rate, and the dialog says so. A
+profile the encoder doesn't support can't be picked.</p>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/talmolab" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/talmop" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.tracking","toc.follow","navigation.sections","navigation.top","search.suggest","search.highlight","content.code.copy","content.code.annotate","content.tooltips","content.code.select","content.footnote.tooltips"],"redirect":null,"search":"../../assets/javascripts/workers/search.7d14d953.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"default":"stable","provider":"mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.8dcc8e9c.min.js"></script>
+      
+    
+  </body>
+</html>
