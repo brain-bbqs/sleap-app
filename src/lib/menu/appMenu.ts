@@ -104,6 +104,7 @@ import { countMenu } from "@/lib/analytics";
 import { usageDataEnabled } from "@/lib/analytics/consent";
 import { useModelOverlayStore } from "@/stores/modelOverlayStore";
 import { useCustomDeleteDialog } from "@/stores/customDeleteDialogStore";
+import { chooseProjectViaHost } from "@/embed/state";
 
 /** Everything that changes what the menus show. */
 export interface MenuSnapshot {
@@ -220,7 +221,7 @@ function openRecentSubmenu(s: MenuSnapshot): MenuNode {
 function fileMenu(s: MenuSnapshot): TopMenu {
   const loaded = s.projectLoaded;
   const items: MenuNode[] = [
-    { kind: "item", id: "file.new", label: "New Project...", shortcut: "$mod+KeyN", run: () => void openNewInstance() },
+    { kind: "item", id: "file.new", label: "New Project...", shortcut: "$mod+KeyN", run: () => { if (!chooseProjectViaHost("new")) void openNewInstance(); } },
     { kind: "item", id: "file.open", label: "Open Project...", shortcut: "$mod+KeyO", run: exec(OpenProjectCommand) },
     ...(s.isTauri ? [openRecentSubmenu(s)] : []),
     // A bare video (or several, a TIFF stack, or images) → an untitled

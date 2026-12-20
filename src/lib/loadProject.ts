@@ -21,6 +21,7 @@ import {
   type CocoJson,
   type ReadCocoOptions,
   type Labels,
+  type Video,
   type DlcFileSystem,
 } from "@talmolab/sleap-io.js";
 import { loadSlp, readSlpStreaming } from "@/lib/slpRead";
@@ -303,6 +304,10 @@ export interface LoadProjectFromUrlOptions {
    * basename as the reader's filename hint and the default display name.
    */
   name?: string;
+  /** The caller has already confirmed discarding unsaved work (an embedding host asked). */
+  discardConfirmed?: boolean;
+  /** An embedding host's video lookup, for videos the project cannot open by their stored paths. */
+  hostResolve?: (video: Video) => Promise<boolean>;
 }
 
 /**
@@ -339,7 +344,9 @@ export async function loadProjectFromUrl(
     if (!confirmed) return false;
   }
 
-  if (!(await confirmDiscardUnsavedWork("Opening a new project"))) return false;
+  if (!opts?.discardConfirmed && !(await confirmDiscardUnsavedWork("Opening a new project"))) {
+    return false;
+  }
 
   const urlBasename = opts?.name ?? basenameFromUrl(url);
   let displayName = opts?.displayName?.trim() || urlBasename;
@@ -473,7 +480,7 @@ export async function loadProjectFromUrl(
     }
 
     store.setLoading(true, "Locating videos...");
-    await resolveExternalVideos(labels);
+    await resolveExternalVideos(labels, undefined, opts?.hostResolve);
     // No projectPath/handle → plain Save is disabled; user must Save As.
     expectEditListCheck(labels); // #274: ask before stamping the frame-index marker
     store.setLabels(labels, displayName);
