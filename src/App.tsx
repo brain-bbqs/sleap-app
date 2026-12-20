@@ -45,6 +45,7 @@ import { sleapCmd } from "./lib/sleapPlugin";
 import { checkUpdateCached } from "./lib/updateCheckCache";
 import { readTutorialParam, TUTORIAL_PARAM } from "./lib/tutorial/startTutorial";
 import { publicAssetUrl } from "./lib/assetBase";
+import { pageEffectOn } from "./embed/state";
 
 // Drain (take, once) the pending "initial file" slot in Rust. The slot is
 // populated from a CLI argument on launch OR a macOS file-association open
@@ -282,7 +283,7 @@ export default function App() {
   // (`?tutorial=1`, see lib/tutorial/startTutorial.ts) starts the tutorial
   // here. Stripped first so a reload doesn't restart it.
   useEffect(() => {
-    if (!readTutorialParam(window.location.search)) return;
+    if (!pageEffectOn("urlParams") || !readTutorialParam(window.location.search)) return;
     const url = new URL(window.location.href);
     url.searchParams.delete(TUTORIAL_PARAM);
     window.history.replaceState(null, "", url.toString());
@@ -294,7 +295,7 @@ export default function App() {
   // Stream that remote .slp straight into the viewer, stripping ?open= and #ticket=
   // from the address bar immediately while keeping #v=&f= view-state.
   useEffect(() => {
-    if (isTauri) return;
+    if (isTauri || !pageEffectOn("urlParams")) return;
     const req = readOpenRequest(window.location.search, window.location.hash);
     if (!req) return;
     window.history.replaceState(null, "", stripOpenParamsFromUrl(window.location.href));
@@ -623,8 +624,9 @@ export default function App() {
   }, []);
 
   // Apply hash state once after project loads, then start syncing
+  // An embedding host owns the page's URL, so the view state stays out of its hash.
   useEffect(() => {
-    if (!projectLoaded) return;
+    if (!projectLoaded || !pageEffectOn("urlParams")) return;
     if (!hashApplied.current) {
       applyHashState();
       hashApplied.current = true;

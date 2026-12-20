@@ -69,6 +69,7 @@ import {
 import { createAuthenticatedHttpRangeSource } from "./sleapShare/httpRangeSource";
 import { useSleapShareStore } from "@/stores/sleapShareStore";
 import { h5wasmUrl } from "@/lib/assetBase";
+import { pageEffectOn } from "@/embed/state";
 
 // Files larger than this open via the B-seam native range reader (lazy, on-disk)
 // instead of reading the whole file into WASM memory. Below it, eager is simpler
@@ -509,7 +510,7 @@ export async function loadProjectFromUrl(
       if (opts.viewState.frameIdx !== undefined) {
         useAppStore.getState().setFrameIdx(opts.viewState.frameIdx);
       }
-    } else if (typeof location !== "undefined" && location.hash) {
+    } else if (typeof location !== "undefined" && location.hash && pageEffectOn("urlParams")) {
       applyHashState();
     }
 
