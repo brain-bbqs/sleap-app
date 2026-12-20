@@ -21,6 +21,7 @@ import {
   type CocoJson,
   type ReadCocoOptions,
   type Labels,
+  type Video,
   type DlcFileSystem,
 } from "@talmolab/sleap-io.js";
 import { loadSlp, readSlpStreaming } from "@/lib/slpRead";
@@ -68,6 +69,8 @@ import {
 } from "./sleapShare/config";
 import { createAuthenticatedHttpRangeSource } from "./sleapShare/httpRangeSource";
 import { useSleapShareStore } from "@/stores/sleapShareStore";
+import { h5wasmUrl } from "@/lib/assetBase";
+import { pageEffectOn } from "@/embed/state";
 
 // Files larger than this open via the B-seam native range reader (lazy, on-disk)
 // instead of reading the whole file into WASM memory. Below it, eager is simpler
@@ -115,10 +118,6 @@ const LAZY_VIDEO_METADATA = true;
 // Serve h5wasm same-origin so the streaming Worker can load it under cross-origin
 // isolation (COOP/COEP) — COEP blocks the default cross-origin CDN importScripts.
 // public/h5wasm/h5wasm.js ships with the app (dev: Vite; prod: Tauri asset protocol).
-const H5WASM_URL =
-  typeof location !== "undefined"
-    ? `${location.origin}/h5wasm/h5wasm.js`
-    : undefined;
 
 /**
  * Bridge sleap-io.js load progress into the loading overlay.
@@ -232,7 +231,7 @@ export async function loadProjectFromFile(file: File): Promise<boolean> {
   try {
     const labels = await loadSlp(file, {
       openVideos: true,
-      h5: { h5wasmUrl: H5WASM_URL },
+      h5: { h5wasmUrl: h5wasmUrl() },
       onProgress: reportParseProgress,
       // The worker reads a File in place: a large predictions file opens
       // from its small tables here too, its poses read in the background.
@@ -299,6 +298,16 @@ export interface LoadProjectFromUrlOptions {
   confirmExternalOrigin?: boolean;
   /** Override dev-mode loopback allowance (primarily for unit tests). */
   allowLocalhost?: boolean;
+  /**
+   * The file's name, for a URL whose path says nothing about it (an extensionless
+   * presigned link an embedding host hands over). It stands in for the URL's
+   * basename as the reader's filename hint and the default display name.
+   */
+  name?: string;
+  /** The caller has already confirmed discarding unsaved work (an embedding host asked). */
+  discardConfirmed?: boolean;
+  /** An embedding host's video lookup, for videos the project cannot open by their stored paths. */
+  hostResolve?: (video: Video) => Promise<boolean>;
 }
 
 /**
@@ -335,9 +344,11 @@ export async function loadProjectFromUrl(
     if (!confirmed) return false;
   }
 
-  if (!(await confirmDiscardUnsavedWork("Opening a new project"))) return false;
+  if (!opts?.discardConfirmed && !(await confirmDiscardUnsavedWork("Opening a new project"))) {
+    return false;
+  }
 
-  const urlBasename = basenameFromUrl(url);
+  const urlBasename = opts?.name ?? basenameFromUrl(url);
   let displayName = opts?.displayName?.trim() || urlBasename;
   const shareInfo = detectSleapShareUrl(url);
 
@@ -416,7 +427,7 @@ export async function loadProjectFromUrl(
         // filenameHint as the in-FS (Emscripten) filename, and a value with
         // "://" and "/" builds an invalid FS path → ENOENT before any range read.
         filenameHint: urlBasename,
-        h5wasmUrl: H5WASM_URL,
+        h5wasmUrl: h5wasmUrl(),
         onProgress: reportParseProgress,
         // The URL can carry an access token: dialogs name the file only.
         fileName: displayName,
@@ -439,7 +450,7 @@ export async function loadProjectFromUrl(
         h5: {
           stream: "download",
           filenameHint: urlBasename,
-          h5wasmUrl: H5WASM_URL,
+          h5wasmUrl: h5wasmUrl(),
           ...(authHeaders ? { headers: authHeaders } : {}),
         },
         onProgress: reportParseProgress,
@@ -469,7 +480,7 @@ export async function loadProjectFromUrl(
     }
 
     store.setLoading(true, "Locating videos...");
-    await resolveExternalVideos(labels);
+    await resolveExternalVideos(labels, undefined, opts?.hostResolve);
     // No projectPath/handle → plain Save is disabled; user must Save As.
     expectEditListCheck(labels); // #274: ask before stamping the frame-index marker
     store.setLabels(labels, displayName);
@@ -506,7 +517,7 @@ export async function loadProjectFromUrl(
       if (opts.viewState.frameIdx !== undefined) {
         useAppStore.getState().setFrameIdx(opts.viewState.frameIdx);
       }
-    } else if (typeof location !== "undefined" && location.hash) {
+    } else if (typeof location !== "undefined" && location.hash && pageEffectOn("urlParams")) {
       applyHashState();
     }
 
@@ -607,7 +618,7 @@ export async function loadProjectFromPath(
       store.setLoading(true, `Parsing ${filename}...`);
       return loadSlp(bytes, {
         openVideos: true,
-        h5: { filenameHint: path, h5wasmUrl: H5WASM_URL },
+        h5: { filenameHint: path, h5wasmUrl: h5wasmUrl() },
         onProgress: reportParseProgress,
         fileName: path,
       });
@@ -626,7 +637,7 @@ export async function loadProjectFromPath(
           openVideos: !LAZY_VIDEO_METADATA,
           lazyVideoMetadata: LAZY_VIDEO_METADATA,
           filenameHint: path,
-          h5wasmUrl: H5WASM_URL,
+          h5wasmUrl: h5wasmUrl(),
           onProgress: reportParseProgress,
           failIfIncomplete: true,
           deferPoints: DEFER_POINTS,
@@ -764,7 +775,7 @@ export async function reloadProjectFromPath(
       : await readRange(path, 0, fileBytes);
     return loadSlp(bytes, {
       openVideos: true,
-      h5: { filenameHint: path, h5wasmUrl: H5WASM_URL },
+      h5: { filenameHint: path, h5wasmUrl: h5wasmUrl() },
       onProgress: reportParseProgress,
       fileName: path,
       format3: "keep",
@@ -781,7 +792,7 @@ export async function reloadProjectFromPath(
         openVideos: !LAZY_VIDEO_METADATA,
         lazyVideoMetadata: LAZY_VIDEO_METADATA,
         filenameHint: path,
-        h5wasmUrl: H5WASM_URL,
+        h5wasmUrl: h5wasmUrl(),
         onProgress: reportParseProgress,
         failIfIncomplete: true,
         deferPoints: DEFER_POINTS,
@@ -883,7 +894,7 @@ export async function loadLabelsFromSlpFile(
 ): Promise<Labels> {
   return await loadSlp(file, {
     openVideos: false,
-    h5: { h5wasmUrl: H5WASM_URL },
+    h5: { h5wasmUrl: h5wasmUrl() },
     format3,
   });
 }
@@ -903,7 +914,7 @@ export async function loadLabelsFromSlpPath(
   const bytes = await readFile(path);
   return await loadSlp(bytes, {
     openVideos: false,
-    h5: { filenameHint: path, h5wasmUrl: H5WASM_URL },
+    h5: { filenameHint: path, h5wasmUrl: h5wasmUrl() },
     format3,
     fileName: path,
   });

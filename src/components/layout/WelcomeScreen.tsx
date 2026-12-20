@@ -56,6 +56,8 @@ import {
 import { cn } from "@/lib/utils";
 import { CHECK_ENVIRONMENT_STEP } from "@/lib/tutorial/steps";
 import { requestStartTutorial } from "@/lib/tutorial/startTutorial";
+import { publicAssetUrl } from "@/lib/assetBase";
+import { chooseProjectViaHost } from "@/embed/state";
 
 /**
  * Pure-CSS dark radial aurora backdrop echoing the obsidian + multi-hue
@@ -336,7 +338,7 @@ export function WelcomeScreen() {
           style={LOGO_AURA_STYLE}
         />
         <img
-          src={`${import.meta.env.BASE_URL}icon.png`}
+          src={publicAssetUrl("icon.png")}
           alt="SLEAP"
           data-testid="welcome-logo"
           draggable={false}
@@ -368,7 +370,10 @@ export function WelcomeScreen() {
           className="grid grid-cols-2 items-center gap-3 rounded-xl border border-border bg-card/95 backdrop-blur-sm px-4 py-3 shadow-lg"
         >
           <Button
-            onClick={() => useAppStore.getState().setNewProjectDialogOpen(true)}
+            onClick={() => {
+              // Embedded: the host page picks where the project comes from (src/embed/).
+              if (!chooseProjectViaHost("new")) useAppStore.getState().setNewProjectDialogOpen(true);
+            }}
             size="lg"
             data-tutorial="new-project-button"
           >
@@ -380,7 +385,9 @@ export function WelcomeScreen() {
               portal, so opening it never resizes the card. */}
           <div className="flex items-center">
             <Button
-              onClick={openProject}
+              onClick={() => {
+                if (!chooseProjectViaHost("open")) void openProject();
+              }}
               disabled={loading}
               variant="outline"
               size="lg"
